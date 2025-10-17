@@ -1,10 +1,9 @@
-// EnquiryForm.js
+// src/components/EnquiryForm.js
 
-import React, { useState } from 'react';
+import React, { useState } from 'react'; // <-- Make sure these are imported
 import axios from 'axios';
 
 // --- STYLES ---
-// A comprehensive styles object to style the component without external CSS.
 const styles = {
   section: {
     padding: '48px 24px',
@@ -113,7 +112,6 @@ const styles = {
 
 const EnquiryForm = () => {
   // --- STATE MANAGEMENT ---
-  // A single state object to hold all form data.
   const [formData, setFormData] = useState({
     enquiringFor: '',
     relation: '',
@@ -147,13 +145,11 @@ const EnquiryForm = () => {
   });
 
   // --- HANDLERS ---
-  // Handles changes for all standard input fields (text, number, email, etc.).
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData({ ...formData, [name]: value });
   };
 
-  // Handles changes specifically for checkboxes in the 'goals' section.
   const handleCheckboxChange = (e) => {
     const { name, checked } = e.target;
     setFormData({
@@ -162,30 +158,22 @@ const EnquiryForm = () => {
     });
   };
 
-  // Handles the form submission process.
   const handleSubmit = async (e) => {
-    e.preventDefault(); // Prevent the default browser refresh on form submission.
+    e.preventDefault();
     try {
-      // 1. Process the 'goals' data from the state object into a clean array.
       const selectedGoals = Object.keys(formData.goals)
-        .filter((key) => formData.goals[key]) // Keep only the goals that are checked (true).
-        .map(key => key.replace(/([A-Z])/g, ' $1').trim()); // Prettify names (e.g., 'weightLoss' -> 'weight Loss')
+        .filter((key) => formData.goals[key])
+        .map(key => key.replace(/([A-Z])/g, ' $1').trim());
 
-      // 2. Add the "other" goal to the array if the user typed one in.
       const finalGoals = formData.otherGoal
         ? [...selectedGoals, formData.otherGoal]
         : selectedGoals;
 
-      // 3. Prepare the final data payload for submission.
       const submissionData = { ...formData, goals: finalGoals };
-      
-      // 4. Send the data to the backend server.
+
       await axios.post("http://localhost:5000/api/enquiries", submissionData);
-      
+
       alert("Your enquiry has been submitted successfully! We will get back to you shortly.");
-      
-      // Optional: You can reset the form fields after successful submission here.
-      // setFormData({ ...initialState }); 
     } catch (err) {
       console.error(err);
       alert("Failed to submit your enquiry. Please try again later.");
@@ -193,7 +181,6 @@ const EnquiryForm = () => {
   };
 
   // --- DATA ---
-  // An array of objects to dynamically generate the nutrition goal checkboxes.
   const nutritionGoals = [
     { key: 'weightLoss', label: 'Weight loss' },
     { key: 'weightGain', label: 'Weight gain' },
@@ -205,6 +192,15 @@ const EnquiryForm = () => {
     { key: 'pregnancy', label: 'Pre-conception / Pregnancy nutrition' },
     { key: 'childNutrition', label: 'Child nutrition' },
     { key: 'generalWellness', label: 'General wellness / Healthy eating' },
+  ];
+
+  const referralOptions = [
+    "Google",
+    "Instagram",
+    "Facebook",
+    "Referral",
+    "Doctor",
+    "Other",
   ];
 
   // --- JSX RENDER ---
@@ -224,14 +220,13 @@ const EnquiryForm = () => {
             </div>
           </div>
 
-          {/* This input field only appears if "Someone else" is selected */}
           {formData.enquiringFor === 'Someone else' && (
             <div style={styles.formGroup}>
               <label htmlFor="relation" style={styles.label}>2. Please specify your relation:</label>
               <input type="text" name="relation" id="relation" style={styles.input} value={formData.relation} onChange={handleChange} placeholder="e.g., spouse, parent, friend" />
             </div>
           )}
-          
+
           <hr style={styles.hr} />
 
           {/* Section 2: Personal Details */}
@@ -253,7 +248,7 @@ const EnquiryForm = () => {
               <label style={styles.radioLabel}><input type="radio" name="gender" value="Other" onChange={handleChange} /> Other</label>
             </div>
           </div>
-          
+
           <div style={styles.formGroup}>
             <label htmlFor="contactNumber" style={styles.label}>6. Contact Number:</label>
             <span style={styles.subLabel}>WhatsApp number preferred</span>
@@ -274,7 +269,7 @@ const EnquiryForm = () => {
             <label htmlFor="occupation" style={styles.label}>9. Occupation:</label>
             <input type="text" name="occupation" id="occupation" style={styles.input} value={formData.occupation} onChange={handleChange} placeholder="e.g., IT professional, teacher, student" required />
           </div>
-          
+
           <hr style={styles.hr} />
 
           {/* Section 3: Health Goals */}
@@ -314,7 +309,7 @@ const EnquiryForm = () => {
             <label htmlFor="hipCircumference" style={styles.label}>14. Hip Circumference (in cm): (Optional)</label>
             <input type="number" name="hipCircumference" id="hipCircumference" style={styles.input} value={formData.hipCircumference} onChange={handleChange} />
           </div>
-          
+
           <div style={styles.formGroup}>
             <label htmlFor="medicalConditions" style={styles.label}>15. Any known medical conditions or medications? (Optional)</label>
             <textarea name="medicalConditions" id="medicalConditions" rows="4" style={{...styles.input, height: 'auto'}} value={formData.medicalConditions} onChange={handleChange}></textarea>
@@ -330,12 +325,26 @@ const EnquiryForm = () => {
               <label style={styles.radioLabel}><input type="radio" name="consultationMode" value="In-person" onChange={handleChange} /> In-person (at clinic)</label>
             </div>
           </div>
-          
+
           <div style={styles.formGroup}>
-            <label htmlFor="howDidYouHear" style={styles.label}>17. How did you hear about us?</label>
-            <input type="text" name="howDidYouHear" id="howDidYouHear" style={styles.input} value={formData.howDidYouHear} onChange={handleChange} placeholder="e.g., Instagram, Referral, Google" />
+            <label style={styles.label}>17. How did you hear about us?</label>
+            <div style={styles.radioGroup}>
+              {referralOptions.map(option => (
+                <label key={option} style={styles.radioLabel}>
+                  <input
+                    type="radio"
+                    name="howDidYouHear"
+                    value={option}
+                    checked={formData.howDidYouHear === option}
+                    onChange={handleChange}
+                    required
+                  />
+                  {option}
+                </label>
+              ))}
+            </div>
           </div>
-          
+
           <button type="submit" style={styles.button}>Submit Enquiry</button>
         </form>
       </div>
