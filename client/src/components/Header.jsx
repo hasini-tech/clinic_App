@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 
 const styles = {
   header: {
-    backgroundColor: '#1a202c',
+    backgroundColor: '#F0FFF0',
     color: '#e2e8f0',
     // --- CHANGE HERE: Reduced top and bottom padding ---
     padding: '12px 40px', 
@@ -37,14 +37,14 @@ const styles = {
     fontSize: '1.0rem', 
     marginTop: '2px',
     fontStyle: 'italic',
-    color: '#a0aec0',
+    color: '#a0ae0',
   },
   nav: {
     display: 'flex',
     gap: '30px',
   },
   navLink: {
-    color: '#e2e8f0',
+    color: '#000000',
     textDecoration: 'none',
     fontSize: '1rem',
     fontWeight: '500',
@@ -52,7 +52,7 @@ const styles = {
     transition: 'color 0.3s ease',
   },
   navLinkHover: {
-    color: '#ffffff',
+    color: '#000000',
   },
   navLinkUnderline: {
     position: 'absolute',

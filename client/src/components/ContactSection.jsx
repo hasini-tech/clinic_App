@@ -5,7 +5,7 @@ import { FaEnvelope, FaPhoneAlt } from 'react-icons/fa';
 // --- STYLES ---
 const styles = {
   contactSection: {
-    backgroundColor: '#1a202c',
+    backgroundColor: '#F0FFF0',
     padding: '80px 24px',
     fontFamily: 'sans-serif',
     color: '#e2e8f0',

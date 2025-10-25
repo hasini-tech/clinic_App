@@ -2,14 +2,12 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const styles = {
-  // --- CHANGES START HERE ---
   footer: {
-    // Using the same dark background as the header
-    backgroundColor: '#1a202c', 
-    color: '#a0aec0', // Default text color for copyright
-    padding: '30px 20px', // Increased padding slightly for better spacing
+    backgroundColor: '#F0FFF0', 
+    color: '#000000', // Changed to black for default text (copyright)
+    padding: '30px 20px', 
     textAlign: 'center',
-    borderTop: '1px solid #2d3748', // Added a top border for separation
+    borderTop: '1px solid #2d3748', 
   },
   container: {
     maxWidth: '1200px',
@@ -19,22 +17,19 @@ const styles = {
     marginBottom: '20px',
   },
   footerLink: {
-    // Brighter link color for better contrast, same as header nav
-    color: '#e2e8f0', 
+    color: '#000000', // Changed to black for footer links
     textDecoration: 'none',
     margin: '0 15px',
     fontSize: '1rem',
-    transition: 'color 0.3s ease', // Smooth transition for hover effect
+    transition: 'color 0.3s ease', 
   },
-  // Style for the link on hover
   footerLinkHover: {
-    color: '#a7ffeb', // Highlight color, same as header title
+    color: '#333333', // A slightly lighter black for hover effect
   },
-  // --- CHANGES END HERE ---
   copyright: {
     marginTop: '16px',
     fontSize: '0.9rem',
-    color: '#a0aec0', // Explicitly set copyright color to be less prominent
+    color: '#000000', // Changed to black for copyright text
   }
 };
 
@@ -49,7 +44,6 @@ const Footer = () => {
     setHoveredLink(null);
   };
 
-  // Array of footer links for easier management
   const footerLinks = [
     { text: 'Home', path: '/', isRouterLink: true },
     { text: 'About Us', path: '/about', isRouterLink: true },
